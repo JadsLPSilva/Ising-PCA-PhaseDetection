@@ -37,9 +37,9 @@ if __name__ == "__main__":
 
     os.makedirs("../data", exist_ok=True)
     
-    for T in [1.0, 2.0, 2.3, 2.5, 3.0, 5.0]:
+    for T in np.arange(0.25, 5.25, 0.25):
         beta = 1.0 / T
-        configs = generate_configs(L=20, n_samples=3000, beta=beta)
+        configs = generate_configs(L=10, n_samples=4000, beta=beta)
         # Calcula a magnetização média absoluta por configuração
         mags = np.abs(np.mean(configs, axis=(1, 2)))
         mean_mag = np.mean(mags)
